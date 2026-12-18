@@ -1,0 +1,13 @@
+name: Team Quality Gate CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-files:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check project status
+        run: diff -u --strip-trailing-cr tests/expected.txt project.txt
